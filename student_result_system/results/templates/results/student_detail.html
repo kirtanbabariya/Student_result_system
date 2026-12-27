@@ -1,0 +1,54 @@
+{% extends "results/base.html" %}
+{% block title %}{{ student.name }} - Result{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h1>{{ student.name }}</h1>
+    <div class="actions-cell">
+      <a href="{% url 'results:student_edit' student.pk %}" class="btn btn-secondary">Edit</a>
+      <a href="{% url 'results:student_delete' student.pk %}" class="btn btn-danger">Delete</a>
+      <a href="{% url 'results:student_list' %}" class="btn btn-secondary">Back</a>
+    </div>
+  </div>
+
+  <p style="color:var(--muted); margin-top:-10px;">Roll No: {{ student.roll_no }} &middot; Class {{ student.student_class }}</p>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="value">{{ student.total }}/{{ student.max_total }}</div>
+      <div class="label">Total Marks</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ student.percentage }}%</div>
+      <div class="label">Percentage</div>
+    </div>
+    <div class="stat">
+      <div class="value">{{ student.grade }}</div>
+      <div class="label">Grade</div>
+    </div>
+    <div class="stat">
+      <div class="value">
+        {% if student.result_status == "PASS" %}
+          <span class="badge badge-pass">PASS</span>
+        {% else %}
+          <span class="badge badge-fail">FAIL</span>
+        {% endif %}
+      </div>
+      <div class="label">Status</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Subject</th><th>Marks (out of 100)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>English</td><td>{{ student.english }}</td></tr>
+      <tr><td>Maths</td><td>{{ student.maths }}</td></tr>
+      <tr><td>Science</td><td>{{ student.science }}</td></tr>
+      <tr><td>Social Science</td><td>{{ student.social_science }}</td></tr>
+      <tr><td>Computer</td><td>{{ student.computer }}</td></tr>
+    </tbody>
+  </table>
+</div>
+{% endblock %}

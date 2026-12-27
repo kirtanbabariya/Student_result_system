@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Student Result System{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'results/style.css' %}">
+</head>
+<body>
+  <nav class="navbar">
+    <a href="{% url 'results:student_list' %}" class="brand"><span class="dot"></span> Student Result System</a>
+    <a href="{% url 'results:student_add' %}" class="btn btn-primary" style="padding:8px 16px;">+ Add Result</a>
+  </nav>
+
+  <div class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "results/base.html" %}
+{% block title %}Delete {{ student.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h1>Delete Result</h1>
+  </div>
+  <p>Are you sure you want to delete the result for <strong>{{ student.name }}</strong> (Roll No {{ student.roll_no }})? This cannot be undone.</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Yes, Delete</button>
+      <a href="{% url 'results:student_detail' student.pk %}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

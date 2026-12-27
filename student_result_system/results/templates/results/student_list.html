@@ -1,0 +1,67 @@
+{% extends "results/base.html" %}
+{% block title %}All Results - Student Result System{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h1>Student Results</h1>
+    <a href="{% url 'results:student_add' %}" class="btn btn-primary">+ Add Result</a>
+  </div>
+
+  <form method="get" class="search-bar">
+    {{ search_form.query }}
+    <button type="submit" class="btn btn-secondary">Search</button>
+  </form>
+
+  <div class="stat-row">
+    <div class="stat">
+      <div class="value">{{ total_count }}</div>
+      <div class="label">Total Records</div>
+    </div>
+  </div>
+
+  {% if students %}
+  <table>
+    <thead>
+      <tr>
+        <th>Roll No</th>
+        <th>Name</th>
+        <th>Class</th>
+        <th>Total</th>
+        <th>%</th>
+        <th>Grade</th>
+        <th>Status</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in students %}
+      <tr>
+        <td>{{ student.roll_no }}</td>
+        <td><a href="{% url 'results:student_detail' student.pk %}">{{ student.name }}</a></td>
+        <td>{{ student.student_class }}</td>
+        <td>{{ student.total }} / {{ student.max_total }}</td>
+        <td>{{ student.percentage }}%</td>
+        <td>{{ student.grade }}</td>
+        <td>
+          {% if student.result_status == "PASS" %}
+            <span class="badge badge-pass">PASS</span>
+          {% else %}
+            <span class="badge badge-fail">FAIL</span>
+          {% endif %}
+        </td>
+        <td class="actions-cell">
+          <a href="{% url 'results:student_edit' student.pk %}" class="btn btn-secondary">Edit</a>
+          <a href="{% url 'results:student_delete' student.pk %}" class="btn btn-danger">Delete</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <p>No student results found.</p>
+    <a href="{% url 'results:student_add' %}" class="btn btn-primary">Add the first result</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
